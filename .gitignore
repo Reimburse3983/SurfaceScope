@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SurfaceScope local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.env
+data/
+*.sqlite*
+.coverage
+.pytest_cache/
+.DS_Store

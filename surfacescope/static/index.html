@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SurfaceScope</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>
+<header><div class="brand"><div class="logo">◎</div><div><h1>SurfaceScope</h1><p>External asset monitoring</p></div></div><span class="tag" id="live-status">Live passive OSINT</span></header>
+<main>
+<section class="setup panel"><div><h2>Monitoring scope</h2><p>Authorize a domain you manage. Assessments query public data providers.</p></div>
+<form id="scope-form"><label for="domain-input">Root domain</label><input id="domain-input" placeholder="Your authorized domain" required maxlength="253"><label class="check"><input type="checkbox" id="approval" required> I own this domain or have permission to monitor it.</label><button type="submit">Add scope</button></form>
+<div class="run"><label for="scope-select">Saved scope</label><select id="scope-select"></select><button id="run">Run assessment</button><p id="status" role="status" aria-live="polite">Add a scope to begin.</p></div></section>
+<div class="heading"><div><h2>Assessment overview</h2><p id="timestamp">No assessment selected</p></div><button id="download" class="secondary" disabled>Export JSON</button></div>
+<div class="stats"><article><span>Observed assets</span><strong id="assets-count">—</strong></article><article><span>Policy findings</span><strong id="findings-count">—</strong></article><article><span>Newly observed</span><strong id="new-count">—</strong></article><article><span>Provider status</span><strong id="health">—</strong></article></div>
+<div id="warnings" role="status"></div>
+<section class="panel"><h2>Assessment history</h2><label for="history">Snapshot</label><select id="history"></select></section>
+<section class="panel subdomain-panel"><div class="heading"><div><h2>Discovered subdomains</h2><p id="coverage">No assessment selected</p></div><div><label for="subdomain-search">Filter names</label><input id="subdomain-search" placeholder="Search subdomains"></div></div><div class="table-wrap"><table><thead><tr><th>Subdomain</th><th>DNS status</th><th>IPv4</th><th>IPv6</th><th>CNAME</th></tr></thead><tbody id="subdomain-list"></tbody></table></div></section>
+<div class="columns"><section class="panel"><h2>Asset inventory</h2><div class="table-wrap"><table><thead><tr><th>Asset</th><th>Type</th><th>Source</th></tr></thead><tbody id="asset-list"></tbody></table></div></section><section class="panel"><h2>Security findings</h2><div id="findings-list" class="findings"></div></section></div>
+<div class="columns"><section class="panel"><h2>Observed changes</h2><div id="changes"></div></section><section class="panel"><h2>Collection evidence</h2><div id="evidence"></div></section></div>
+<footer>SurfaceScope 0.3 · Passive observations are not proof of ownership or confirmed vulnerabilities.</footer>
+</main></body></html>

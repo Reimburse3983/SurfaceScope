@@ -1,0 +1,11 @@
+services:
+  surfacescope:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SURFACESCOPE_DB: /app/data/surface.db
+    volumes:
+      - surface_data:/app/data
+volumes:
+  surface_data:
